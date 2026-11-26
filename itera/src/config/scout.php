@@ -116,10 +116,16 @@ return [
         'id' => env('ALGOLIA_APP_ID', ''),
         'secret' => env('ALGOLIA_SECRET', ''),
         'index-settings' => [
-            // 'users' => [
-            //     'searchableAttributes' => ['id', 'name', 'email'],
-            //     'attributesForFaceting'=> ['filterOnly(email)'],
-            // ],
+            App\Models\PictureUrl::class => [
+                'searchableAttributes' => [
+                    'title',
+                    'user_name',
+                    'description',
+                ],
+                'attributesForFaceting' => [
+                    'filterOnly(user_id)',
+                ],
+            ],
         ],
     ],
 
@@ -137,37 +143,7 @@ return [
     */
 
     'meilisearch' => [
-        'host' => env('MEILISEARCH_HOST', 'http://localhost:7700'),
-        'key' => env('MEILISEARCH_KEY'),
-        'index-settings' => [
-            // 'users' => [
-            //     'filterableAttributes' => ['id', 'name', 'email'],
-            //     'embedders' => [
-            //         'default' => [
-            //             'source' => 'userProvided',
-            //             'dimensions' => 1536,
-            //         ],
-            //     ],
-            // ],
-            App\Models\PictureUrl::class => [
-                'searchableAttributes' => [
-                    'title',
-                    'user_name',
-                    'description',
-                ],
-                'filterableAttributes' => [
-                    'user_id',
-                ],
-            ],
-        ],
-        'model-settings' => [
-            // User::class => [
-            //     'embedding' => [
-            //         'embedder' => 'default',
-            //         'dimensions' => 1536,
-            //     ],
-            // ],
-        ],
+
     ],
 
     /*

@@ -68,25 +68,10 @@ services:
     networks:
       - itera_network
     
-  #Buscador
-  meilisearch:
-    image: getmeili/meilisearch:latest
-    container_name: itera_meilisearch
-    restart: unless-stopped
-    environment:
-      MEILI_MASTER_KEY: ${MEILISEARCH_KEY}
-      MEILI_ENV: development
-    ports:
-      - "7700:7700"
-    volumes:
-      - meili_data:/meili_data
-    networks:
-      - itera_network
-
 networks:
   itera_network:
     driver: bridge
 
 volumes:
   mysql_data:
-  meili_data:
+ 
