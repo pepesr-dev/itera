@@ -5,13 +5,19 @@ import { Link, router } from '@inertiajs/vue3';
 //Hook para acceder a la información de la 
 //página actual
 import { usePage } from '@inertiajs/vue3';
-import { ref } from 'vue';
+import { ref, watch, onBeforeUnmount } from 'vue';
 import searchIcon from "@/Components/Icons/lupa-black.png";
 
 //Obtener datos de usuario
 const page = usePage();
 //Almacena los datos del usuario autentificado
 const user = page.props.auth.user;
+
+//Buscador
+const initialQuery = new URLSearchParams(window.location.search).get('q') ?? '';
+const searchQuery = ref(initialQuery);
+let debounceTimer = null;
+
 
 //Desplegable contraído por defecto
 const isOpen = ref(false);
@@ -30,6 +36,34 @@ function logout() {
 }
 
 
+// Funciones del buscador
+function submitSearch(value) {
+    const trimmed = value.trim();
+
+    // Cambia '/pictures' por la URL real de tu vista de imágenes
+    router.get('/home', trimmed ? { q: trimmed } : {}, {
+        preserveState: true,
+        preserveScroll: true,
+        replace: true,
+    });
+}
+
+watch(searchQuery, (newValue) => {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => {
+        submitSearch(newValue);
+    }, 300);
+});
+
+onBeforeUnmount(() => {
+    clearTimeout(debounceTimer);
+});
+
+function handleEnter() {
+    clearTimeout(debounceTimer);
+    submitSearch(searchQuery.value);
+}
+
 </script>
 <template>
 
@@ -39,7 +73,8 @@ function logout() {
         <div
             class="hover:cursor-pointer flex w-full p-2 gap-2 bg-color-tertiary rounded-md items-center transition-all duration-200 focus-within:ring-2 focus-within:ring-color-active focus-within:border-color-active">
             <img class="w-6 h-6 " :src="searchIcon" alt="search">
-            <input class="w-full border-none rounded-md bg-color-tertiary" type="text" placeholder="Search">
+            <input v-model="searchQuery" @keydown.enter.stop.prevent="handleEnter"
+                class="w-full border-none rounded-md bg-color-tertiary" type="text" placeholder="Search">
         </div>
         <!--Perfil-->
         <div class="relative flex  items-center">

@@ -128,13 +128,24 @@ class PictureUrlController extends Controller
 
     /**
      * Muestra el listado de imagenes en la sección pública de la web
+     *
      * @return \Inertia\Response
      */
-    public function publicIndex()
+    public function publicIndex(Request $request)
     {
-        $pictures = PictureUrl::with('user')->get();
+        $queryString = trim((string) $request->input('q', ''));
+
+        $pictures = $queryString === ''
+            ? PictureUrl::with('user')->latest()->get()
+            : PictureUrl::search($queryString)
+                ->query(fn($builder) => $builder->with('user'))
+                ->get();
+
         return inertia('Pictures/Home', [
-            'pictures' => $pictures
+            'pictures' => $pictures,
+            'filters' => [
+                'q' => $queryString,
+            ],
         ]);
     }
 }

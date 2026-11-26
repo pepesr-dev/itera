@@ -8,6 +8,7 @@ services:
 #Mas espacio de almacenamiento persistente (mysql_data)
 #Reinicio automático en caso de error interno (unless-stopped)
 
+  #Contenedor de la aplicación
   app: 
     user: "${UID:-1000}:${GID:-1000}"
     env_file:
@@ -29,6 +30,7 @@ services:
     networks:
       - itera_network
 
+  #Servidor web
   nginx:
     image: nginx:alpine
     container_name: itera_nginx
@@ -44,6 +46,7 @@ services:
     networks:
       - itera_network
 
+  #Gestor de bases de datos
   mysql:
     
     image: mysql:8.0
@@ -64,6 +67,21 @@ services:
       - "3306:3306"
     networks:
       - itera_network
+    
+  #Buscador
+  meilisearch:
+    image: getmeili/meilisearch:latest
+    container_name: itera_meilisearch
+    restart: unless-stopped
+    environment:
+      MEILI_MASTER_KEY: ${MEILISEARCH_KEY}
+      MEILI_ENV: development
+    ports:
+      - "7700:7700"
+    volumes:
+      - meili_data:/meili_data
+    networks:
+      - itera_network
 
 networks:
   itera_network:
@@ -71,3 +89,4 @@ networks:
 
 volumes:
   mysql_data:
+  meili_data:

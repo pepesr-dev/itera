@@ -1,5 +1,5 @@
 <?php
-
+use App\Http\Controllers\PictureSearchController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PictureUrlController;
 use Illuminate\Support\Facades\Route;
@@ -25,5 +25,8 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('pictures', PictureUrlController::class);
 });
+
+//Ruta del buscador de imágenes
+Route::get('/pictures/search', PictureSearchController::class)->name('pictures.search');
 
 require __DIR__ . '/auth.php';
