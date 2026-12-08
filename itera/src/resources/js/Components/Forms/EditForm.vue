@@ -2,6 +2,8 @@
 import { ref, watch, onMounted, onUnmounted } from 'vue';
 import { router } from '@inertiajs/vue3';
 import closeIcon from '@/Components/Icons/close.svg'
+import ConfirmDeleteForm from './ConfirmDeleteForm.vue';
+import Show from '@/Pages/Pictures/Show.vue';
 //Recibe los datos de la imagen a editar desde el padre
 const props = defineProps({
     pictureToEdit: Object
@@ -12,8 +14,10 @@ const props = defineProps({
 const URL = ref('');
 const TITLE = ref('');
 const DESCRIPTION = ref('');
+const showConfirmDelete = ref(false);
+
 //Declara la emisión del evento cerrar
-const emit = defineEmits(['close'])
+const emit = defineEmits(['close']);
 
 
 //Actualiza los datos del formulario si selecciono otra imagen
@@ -37,7 +41,12 @@ const submitEdit = () => {
 //Elimina la imagen seleccionada
 const submitDelete = () => {
 
-    router.delete(route('pictures.destroy', props.pictureToEdit.id));
+    router.delete(route('pictures.destroy', props.pictureToEdit.id), {
+        onSuccess: () => {
+            showConfirmDelete.value = false;
+            emit('close');
+        }
+    });
 
 };
 
@@ -72,33 +81,40 @@ onUnmounted(() => {
             <div class="space-y-4">
                 <div class="p-2">
                     <label class="font-medium"> Título <br>
-                        <input class="w-full mt-1 border p-2 rounded" type="text" v-model="TITLE">
+                        <input class="w-full mt-1 border p-2 rounded bg-color-tertiary" type="text" v-model="TITLE">
                     </label>
                 </div>
 
                 <div class="p-2">
                     <label class="font-medium"> Descripción <br>
-                        <input class="w-full mt-1 border p-2 rounded" type="text" v-model="DESCRIPTION">
+                        <input class="w-full mt-1 border p-2 rounded bg-color-tertiary" type="text"
+                            v-model="DESCRIPTION">
                     </label>
                 </div>
 
                 <div class="p-2">
                     <label class="font-medium"> Link <br>
-                        <input class="w-full mt-1 border p-2 rounded" type="text" v-model="URL">
+                        <input class="w-full mt-1 border p-2 rounded bg-color-tertiary" type="text" v-model="URL">
                     </label>
                 </div>
             </div>
 
-            <!-- Contenedor de Botones (Empujado abajo del todo gracias al flex del formulario) -->
+            <!-- Contenedor de Botones -->
             <div class="flex justify-end pt-4 border-t mt-auto">
+                <!--Muestra la ventana para confirmar la eliminación de la imagen-->
                 <button class=" hover:brightness-90 font-bold m-1 p-2 rounded bg-color-tertiary" type="button"
-                    @click="submitDelete">
+                    @click="showConfirmDelete = true">
                     Eliminar
                 </button>
+                <!--Guarda los cambios-->
                 <button class=" hover:brightness-90 text-white font-bold m-1 p-2 rounded bg-color-accent" type="submit">
                     Guardar
                 </button>
             </div>
+
         </form>
     </div>
+    <!-- Modal de confirmación: solo existe en pantalla si showConfirmDelete es true.
+         Escucha 'cancel' para ocultarse y 'confirm' para lanzar el borrado definitivo. -->
+    <ConfirmDeleteForm v-if="showConfirmDelete" @cancel="showConfirmDelete = false" @confirm="submitDelete" />
 </template>

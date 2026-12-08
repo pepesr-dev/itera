@@ -65,7 +65,7 @@ class PictureUrlController extends Controller
     /**
      * Devuelve la vista con los datos de una imagen
      * 
-     * @param PictureUrl $picture Instancia de la imagen solicitada
+     * @param PictureUrl $picture Instancia de la imagen.
      * @return \Inertia\Response
      */
     public function show(PictureUrl $picture)
@@ -98,18 +98,20 @@ class PictureUrlController extends Controller
     public function update(Request $request, PictureUrl $picture)
     {
 
+        //Valida los datos introducidos por el usuario
         $request->validate([
             'picture_url' => 'required|url',
             'title' => 'required|string|max:255',
             'description' => 'nullable|string'
         ]);
-
+        //Retorna los datos actualiazados
         $picture->update($request->only([
             'picture_url',
             'title',
             'description'
         ]));
-
+        //Cambia la página de edición por la indicada por 
+        //la función index del controlador
         return redirect()->route('pictures.index');
     }
 
@@ -128,19 +130,25 @@ class PictureUrlController extends Controller
 
     /**
      * Muestra el listado de imagenes en la sección pública de la web
-     *
+     * @param  Request  $request
      * @return \Inertia\Response
      */
     public function publicIndex(Request $request)
     {
+        //Recoge el texto a buscar
         $queryString = trim((string) $request->input('q', ''));
-
+        //Si el buscador está vacío trae todas las imágenes
         $pictures = $queryString === ''
+            //Desde la más reciente
             ? PictureUrl::with('user')->latest()->get()
+            //Si no está vació usa scout para buscar las fotos que coincidan con la busqueda
             : PictureUrl::search($queryString)
+                //Modificar el contructor de consultas para que tambien 
+                //me traiga los usuarios correspondientes a cada imagen
                 ->query(fn($builder) => $builder->with('user'))
                 ->get();
 
+        //Devuelve al componente home los props necesarios
         return inertia('Pictures/Home', [
             'pictures' => $pictures,
             'filters' => [

@@ -36,15 +36,9 @@ const openEditForm = (picture) => {
 
     <Head title="Itera" />
     <IteraLayout>
-
         <EditForm v-if="SHOW_EDIT_FORM" @close="SHOW_EDIT_FORM = false" :pictureToEdit="SELECTED_PICTURE" />
 
-
-
         <ImgDetails :picture="picture"></ImgDetails>
-
-
-
 
         <Masonry :pictures="pictures" @picture-to-edit="openEditForm" class="relative" />
 
