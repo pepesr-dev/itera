@@ -31,3 +31,15 @@ Para probarlo en tu equipo:
 2. Configura las variables de entorno necesarias a partir del archivo de ejemplo.
 3. Levanta los contenedores de Docker y ejecuta las migraciones de la base de datos.
 4. Accede a la aplicación desde tu navegador a través de tu servidor local (`localhost`).
+
+
+# Proximas funcionalidades
+- Me gusta + contador
+- comentarios
+- anuncios ADS
+- panel de administración
+- Opciones de configuración
+- Board
+- Notificaciones
+- Mensajes privados
+- Tags
