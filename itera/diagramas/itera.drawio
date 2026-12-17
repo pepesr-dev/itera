@@ -471,7 +471,7 @@
     </mxGraphModel>
   </diagram>
   <diagram id="RDFnAi-NKYE_QU_6HH2r" name="likes">
-    <mxGraphModel dx="713" dy="897" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1771" dy="1633" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -837,6 +837,241 @@
         <mxCell id="9d6xHgY9rbCAbar_i0xx-48" parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="total_likes" vertex="1">
           <mxGeometry height="40" width="100" y="230" as="geometry" />
         </mxCell>
+        <UserObject label="" plantUmlData="{&#xa;  &quot;data&quot;: &quot;@startuml\ntitle Proceso de Desarrollo: Implementación del Sistema de Likes\n\nstart\n\npartition \&quot;1. Control de Versiones (Git)\&quot; {\n  :Guardar progreso actual en main;\n  :Crear y cambiar a rama feature/likes-system;\n}\n\npartition \&quot;2. Base de Datos (Docker + MySQL)\&quot; {\n  :Crear migración add_total_likes_to_pictures_url;\n  :Crear migración create_likes_table (PK compuesta);\n  :Ejecutar php artisan migrate en contenedor app;\n}\n\npartition \&quot;3. Modelos (Eloquent)\&quot; {\n  :Añadir total_likes al $fillable de PictureUrl;\n  :Definir relación belongsToMany en PictureUrl y User;\n  :Crear helper isLikedBy() en PictureUrl;\n}\n\npartition \&quot;4. Backend (Rutas y Controladores)\&quot; {\n  :Registrar ruta POST /pictures/{pictureUrl}/like (auth);\n  :Programar LikeController@toggle con DB::transaction;\n  :Añadir loadExists / withExists en PictureUrlController;\n}\n\npartition \&quot;5. Frontend (Vue + Inertia)\&quot; {\n  :Importar router e iconos (like.svg y like-red.svg);\n  :Implementar función toggleLike con router.post;\n  :Vincular icono dinámico y contador total_likes en Show.vue;\n}\n\nstop\n@enduml\n&quot;,&#xa;  &quot;config&quot;: null&#xa;}" id="9d6xHgY9rbCAbar_i0xx-89">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;fontColor=#FFFFFF;fillColor=default;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="start_0" plantUmlBaseStyle="ellipse;fillColor=#222222;strokeColor=#222222;" plantUmlBaseValue="" id="9d6xHgY9rbCAbar_i0xx-90">
+          <mxCell parent="9d6xHgY9rbCAbar_i0xx-89" style="ellipse;fillColor=default;strokeColor=#222222;fontColor=#FFFFFF;" vertex="1">
+            <mxGeometry height="20" width="20" x="1492" y="86.45000000000005" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="1. Control de Versiones (Git)" plantUmlId="partition_1" plantUmlBaseStyle="shape=umlFrame;width=203;height=19.49;fillColor=none;swimlaneFillColor=none;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontColor=#000000;align=left;verticalAlign=middle;spacingLeft=1;spacingBottom=2;whiteSpace=wrap;" plantUmlBaseValue="1. Control de Versiones (Git)" id="9d6xHgY9rbCAbar_i0xx-91">
+          <mxCell parent="9d6xHgY9rbCAbar_i0xx-89" style="shape=umlFrame;width=203;height=19.49;fillColor=default;swimlaneFillColor=none;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=1;spacingBottom=2;whiteSpace=wrap;" vertex="1">
+            <mxGeometry height="136.49" width="301" x="1351.5" y="116.45000000000005" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_2" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="9d6xHgY9rbCAbar_i0xx-92">
+          <mxCell edge="1" parent="9d6xHgY9rbCAbar_i0xx-89" source="9d6xHgY9rbCAbar_i0xx-90" style="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;fontColor=#FFFFFF;" target="9d6xHgY9rbCAbar_i0xx-93">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1502" y="106.45000000000005" as="sourcePoint" />
+              <mxPoint x="1502" y="152.94000000000005" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Guardar progreso actual en main" plantUmlId="action_3" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;" plantUmlBaseValue="Guardar progreso actual en main" id="9d6xHgY9rbCAbar_i0xx-93">
+          <mxCell parent="9d6xHgY9rbCAbar_i0xx-89" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=default;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;fontColor=#FFFFFF;" vertex="1">
+            <mxGeometry height="34" width="212" x="1396" y="152.94000000000005" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Crear y cambiar a rama feature/likes-system" plantUmlId="action_4" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;" plantUmlBaseValue="Crear y cambiar a rama feature/likes-system" id="9d6xHgY9rbCAbar_i0xx-94">
+          <mxCell parent="9d6xHgY9rbCAbar_i0xx-89" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=default;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;fontColor=#FFFFFF;" vertex="1">
+            <mxGeometry height="34" width="281" x="1361.5" y="206.94000000000005" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_5" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="9d6xHgY9rbCAbar_i0xx-95">
+          <mxCell edge="1" parent="9d6xHgY9rbCAbar_i0xx-89" source="9d6xHgY9rbCAbar_i0xx-93" style="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;fontColor=#FFFFFF;" target="9d6xHgY9rbCAbar_i0xx-94">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1502" y="186.94000000000005" as="sourcePoint" />
+              <mxPoint x="1502" y="206.94000000000005" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="2. Base de Datos (Docker + MySQL)" plantUmlId="partition_6" plantUmlBaseStyle="shape=umlFrame;width=250;height=19.49;fillColor=none;swimlaneFillColor=none;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontColor=#000000;align=left;verticalAlign=middle;spacingLeft=1;spacingBottom=2;whiteSpace=wrap;" plantUmlBaseValue="2. Base de Datos (Docker + MySQL)" id="9d6xHgY9rbCAbar_i0xx-96">
+          <mxCell parent="9d6xHgY9rbCAbar_i0xx-89" style="shape=umlFrame;width=250;height=19.49;fillColor=default;swimlaneFillColor=none;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=1;spacingBottom=2;whiteSpace=wrap;" vertex="1">
+            <mxGeometry height="190.49" width="334" x="1335" y="262.94000000000005" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_7" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="9d6xHgY9rbCAbar_i0xx-97">
+          <mxCell edge="1" parent="9d6xHgY9rbCAbar_i0xx-89" source="9d6xHgY9rbCAbar_i0xx-94" style="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;fontColor=#FFFFFF;" target="9d6xHgY9rbCAbar_i0xx-98">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1502" y="240.94000000000005" as="sourcePoint" />
+              <mxPoint x="1502" y="299.43000000000006" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Crear migración add_total_likes_to_pictures_url" plantUmlId="action_8" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;" plantUmlBaseValue="Crear migración add_total_likes_to_pictures_url" id="9d6xHgY9rbCAbar_i0xx-98">
+          <mxCell parent="9d6xHgY9rbCAbar_i0xx-89" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=default;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;fontColor=#FFFFFF;" vertex="1">
+            <mxGeometry height="34" width="297" x="1353.5" y="299.43000000000006" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Crear migración create_likes_table (PK compuesta)" plantUmlId="action_9" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;" plantUmlBaseValue="Crear migración create_likes_table (PK compuesta)" id="9d6xHgY9rbCAbar_i0xx-99">
+          <mxCell parent="9d6xHgY9rbCAbar_i0xx-89" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=default;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;fontColor=#FFFFFF;" vertex="1">
+            <mxGeometry height="34" width="314" x="1345" y="353.43000000000006" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_10" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="9d6xHgY9rbCAbar_i0xx-100">
+          <mxCell edge="1" parent="9d6xHgY9rbCAbar_i0xx-89" source="9d6xHgY9rbCAbar_i0xx-98" style="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;fontColor=#FFFFFF;" target="9d6xHgY9rbCAbar_i0xx-99">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1502" y="333.43000000000006" as="sourcePoint" />
+              <mxPoint x="1502" y="353.43000000000006" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Ejecutar php artisan migrate en contenedor app" plantUmlId="action_11" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;" plantUmlBaseValue="Ejecutar php artisan migrate en contenedor app" id="9d6xHgY9rbCAbar_i0xx-101">
+          <mxCell parent="9d6xHgY9rbCAbar_i0xx-89" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=default;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;fontColor=#FFFFFF;" vertex="1">
+            <mxGeometry height="34" width="298" x="1353" y="407.43000000000006" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_12" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="9d6xHgY9rbCAbar_i0xx-102">
+          <mxCell edge="1" parent="9d6xHgY9rbCAbar_i0xx-89" source="9d6xHgY9rbCAbar_i0xx-99" style="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;fontColor=#FFFFFF;" target="9d6xHgY9rbCAbar_i0xx-101">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1502" y="387.43000000000006" as="sourcePoint" />
+              <mxPoint x="1502" y="407.43000000000006" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="3. Modelos (Eloquent)" plantUmlId="partition_13" plantUmlBaseStyle="shape=umlFrame;width=158;height=19.49;fillColor=none;swimlaneFillColor=none;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontColor=#000000;align=left;verticalAlign=middle;spacingLeft=1;spacingBottom=2;whiteSpace=wrap;" plantUmlBaseValue="3. Modelos (Eloquent)" id="9d6xHgY9rbCAbar_i0xx-103">
+          <mxCell parent="9d6xHgY9rbCAbar_i0xx-89" style="shape=umlFrame;width=158;height=19.49;fillColor=default;swimlaneFillColor=none;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=1;spacingBottom=2;whiteSpace=wrap;" vertex="1">
+            <mxGeometry height="190.49" width="343" x="1330.5" y="463.43000000000006" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_14" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="9d6xHgY9rbCAbar_i0xx-104">
+          <mxCell edge="1" parent="9d6xHgY9rbCAbar_i0xx-89" source="9d6xHgY9rbCAbar_i0xx-101" style="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;fontColor=#FFFFFF;" target="9d6xHgY9rbCAbar_i0xx-105">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1502" y="441.43000000000006" as="sourcePoint" />
+              <mxPoint x="1502" y="499.9200000000001" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Añadir total_likes al $fillable de PictureUrl" plantUmlId="action_15" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;" plantUmlBaseValue="Añadir total_likes al $fillable de PictureUrl" id="9d6xHgY9rbCAbar_i0xx-105">
+          <mxCell parent="9d6xHgY9rbCAbar_i0xx-89" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=default;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;fontColor=#FFFFFF;" vertex="1">
+            <mxGeometry height="34" width="263" x="1370.5" y="499.9200000000001" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Definir relación belongsToMany en PictureUrl y User" plantUmlId="action_16" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;" plantUmlBaseValue="Definir relación belongsToMany en PictureUrl y User" id="9d6xHgY9rbCAbar_i0xx-106">
+          <mxCell parent="9d6xHgY9rbCAbar_i0xx-89" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=default;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;fontColor=#FFFFFF;" vertex="1">
+            <mxGeometry height="34" width="323" x="1340.5" y="553.9200000000001" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_17" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="9d6xHgY9rbCAbar_i0xx-107">
+          <mxCell edge="1" parent="9d6xHgY9rbCAbar_i0xx-89" source="9d6xHgY9rbCAbar_i0xx-105" style="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;fontColor=#FFFFFF;" target="9d6xHgY9rbCAbar_i0xx-106">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1502" y="533.9200000000001" as="sourcePoint" />
+              <mxPoint x="1502" y="553.9200000000001" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Crear helper isLikedBy() en PictureUrl" plantUmlId="action_18" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;" plantUmlBaseValue="Crear helper isLikedBy() en PictureUrl" id="9d6xHgY9rbCAbar_i0xx-108">
+          <mxCell parent="9d6xHgY9rbCAbar_i0xx-89" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=default;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;fontColor=#FFFFFF;" vertex="1">
+            <mxGeometry height="34" width="236" x="1384" y="607.9200000000001" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_19" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="9d6xHgY9rbCAbar_i0xx-109">
+          <mxCell edge="1" parent="9d6xHgY9rbCAbar_i0xx-89" source="9d6xHgY9rbCAbar_i0xx-106" style="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;fontColor=#FFFFFF;" target="9d6xHgY9rbCAbar_i0xx-108">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1502" y="587.9200000000001" as="sourcePoint" />
+              <mxPoint x="1502" y="607.9200000000001" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="4. Backend (Rutas y Controladores)" plantUmlId="partition_20" plantUmlBaseStyle="shape=umlFrame;width=248;height=19.49;fillColor=none;swimlaneFillColor=none;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontColor=#000000;align=left;verticalAlign=middle;spacingLeft=1;spacingBottom=2;whiteSpace=wrap;" plantUmlBaseValue="4. Backend (Rutas y Controladores)" id="9d6xHgY9rbCAbar_i0xx-110">
+          <mxCell parent="9d6xHgY9rbCAbar_i0xx-89" style="shape=umlFrame;width=248;height=19.49;fillColor=default;swimlaneFillColor=none;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=1;spacingBottom=2;whiteSpace=wrap;" vertex="1">
+            <mxGeometry height="190.49" width="351" x="1326.5" y="663.9200000000001" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_21" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="9d6xHgY9rbCAbar_i0xx-111">
+          <mxCell edge="1" parent="9d6xHgY9rbCAbar_i0xx-89" source="9d6xHgY9rbCAbar_i0xx-108" style="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;fontColor=#FFFFFF;" target="9d6xHgY9rbCAbar_i0xx-112">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1502" y="641.9200000000001" as="sourcePoint" />
+              <mxPoint x="1502" y="700.4100000000001" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Registrar ruta POST /pictures/{pictureUrl}/like (auth)" plantUmlId="action_22" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;" plantUmlBaseValue="Registrar ruta POST /pictures/{pictureUrl}/like (auth)" id="9d6xHgY9rbCAbar_i0xx-112">
+          <mxCell parent="9d6xHgY9rbCAbar_i0xx-89" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=default;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;fontColor=#FFFFFF;" vertex="1">
+            <mxGeometry height="34" width="326" x="1339" y="700.4100000000001" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Programar LikeController@toggle con DB::transaction" plantUmlId="action_23" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;" plantUmlBaseValue="Programar LikeController@toggle con DB::transaction" id="9d6xHgY9rbCAbar_i0xx-113">
+          <mxCell parent="9d6xHgY9rbCAbar_i0xx-89" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=default;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;fontColor=#FFFFFF;" vertex="1">
+            <mxGeometry height="34" width="331" x="1336.5" y="754.4100000000001" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_24" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="9d6xHgY9rbCAbar_i0xx-114">
+          <mxCell edge="1" parent="9d6xHgY9rbCAbar_i0xx-89" source="9d6xHgY9rbCAbar_i0xx-112" style="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;fontColor=#FFFFFF;" target="9d6xHgY9rbCAbar_i0xx-113">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1502" y="734.4100000000001" as="sourcePoint" />
+              <mxPoint x="1502" y="754.4100000000001" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Añadir loadExists / withExists en PictureUrlController" plantUmlId="action_25" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;" plantUmlBaseValue="Añadir loadExists / withExists en PictureUrlController" id="9d6xHgY9rbCAbar_i0xx-115">
+          <mxCell parent="9d6xHgY9rbCAbar_i0xx-89" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=default;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;fontColor=#FFFFFF;" vertex="1">
+            <mxGeometry height="34" width="330" x="1337" y="808.4100000000001" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_26" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="9d6xHgY9rbCAbar_i0xx-116">
+          <mxCell edge="1" parent="9d6xHgY9rbCAbar_i0xx-89" source="9d6xHgY9rbCAbar_i0xx-113" style="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;fontColor=#FFFFFF;" target="9d6xHgY9rbCAbar_i0xx-115">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1502" y="788.4100000000001" as="sourcePoint" />
+              <mxPoint x="1502" y="808.4100000000001" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="5. Frontend (Vue + Inertia)" plantUmlId="partition_27" plantUmlBaseStyle="shape=umlFrame;width=191;height=19.49;fillColor=none;swimlaneFillColor=none;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontColor=#000000;align=left;verticalAlign=middle;spacingLeft=1;spacingBottom=2;whiteSpace=wrap;" plantUmlBaseValue="5. Frontend (Vue + Inertia)" id="9d6xHgY9rbCAbar_i0xx-117">
+          <mxCell parent="9d6xHgY9rbCAbar_i0xx-89" style="shape=umlFrame;width=191;height=19.49;fillColor=default;swimlaneFillColor=none;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=1;spacingBottom=2;whiteSpace=wrap;" vertex="1">
+            <mxGeometry height="190.49" width="385" x="1309.5" y="864.4100000000001" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_28" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="9d6xHgY9rbCAbar_i0xx-118">
+          <mxCell edge="1" parent="9d6xHgY9rbCAbar_i0xx-89" source="9d6xHgY9rbCAbar_i0xx-115" style="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;fontColor=#FFFFFF;" target="9d6xHgY9rbCAbar_i0xx-119">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1502" y="842.4100000000001" as="sourcePoint" />
+              <mxPoint x="1502" y="900.9000000000001" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Importar router e iconos (like.svg y like-red.svg)" plantUmlId="action_29" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;" plantUmlBaseValue="Importar router e iconos (like.svg y like-red.svg)" id="9d6xHgY9rbCAbar_i0xx-119">
+          <mxCell parent="9d6xHgY9rbCAbar_i0xx-89" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=default;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;fontColor=#FFFFFF;" vertex="1">
+            <mxGeometry height="34" width="302" x="1351" y="900.9000000000001" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Implementar función toggleLike con router.post" plantUmlId="action_30" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;" plantUmlBaseValue="Implementar función toggleLike con router.post" id="9d6xHgY9rbCAbar_i0xx-120">
+          <mxCell parent="9d6xHgY9rbCAbar_i0xx-89" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=default;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;fontColor=#FFFFFF;" vertex="1">
+            <mxGeometry height="34" width="299" x="1352.5" y="954.9000000000001" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_31" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="9d6xHgY9rbCAbar_i0xx-121">
+          <mxCell edge="1" parent="9d6xHgY9rbCAbar_i0xx-89" source="9d6xHgY9rbCAbar_i0xx-119" style="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;fontColor=#FFFFFF;" target="9d6xHgY9rbCAbar_i0xx-120">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1502" y="934.9000000000001" as="sourcePoint" />
+              <mxPoint x="1502" y="954.9000000000001" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Vincular icono dinámico y contador total_likes en Show.vue" plantUmlId="action_32" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;" plantUmlBaseValue="Vincular icono dinámico y contador total_likes en Show.vue" id="9d6xHgY9rbCAbar_i0xx-122">
+          <mxCell parent="9d6xHgY9rbCAbar_i0xx-89" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=default;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=8;fontColor=#FFFFFF;" vertex="1">
+            <mxGeometry height="34" width="365" x="1319.5" y="1008.9000000000001" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_33" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="9d6xHgY9rbCAbar_i0xx-123">
+          <mxCell edge="1" parent="9d6xHgY9rbCAbar_i0xx-89" source="9d6xHgY9rbCAbar_i0xx-120" style="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;fontColor=#FFFFFF;" target="9d6xHgY9rbCAbar_i0xx-122">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1502" y="988.9000000000001" as="sourcePoint" />
+              <mxPoint x="1502" y="1008.9000000000001" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="stop_34" plantUmlBaseStyle="ellipse;shape=endState;fillColor=#222222;strokeColor=#222222;" plantUmlBaseValue="" id="9d6xHgY9rbCAbar_i0xx-124">
+          <mxCell parent="9d6xHgY9rbCAbar_i0xx-89" style="ellipse;shape=endState;fillColor=default;strokeColor=#222222;fontColor=#FFFFFF;" vertex="1">
+            <mxGeometry height="22" width="22" x="1491" y="1074.9" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="e_35" plantUmlBaseStyle="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="9d6xHgY9rbCAbar_i0xx-125">
+          <mxCell edge="1" parent="9d6xHgY9rbCAbar_i0xx-89" source="9d6xHgY9rbCAbar_i0xx-122" style="endArrow=classic;endSize=8;strokeColor=#181818;curved=0;rounded=0;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;fontColor=#FFFFFF;" target="9d6xHgY9rbCAbar_i0xx-124">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="1502" y="1042.9" as="sourcePoint" />
+              <mxPoint x="1502" y="1074.9" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Proceso de Desarrollo: Implementación del Sistema de Likes" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="Proceso de Desarrollo: Implementación del Sistema de Likes" id="9d6xHgY9rbCAbar_i0xx-126">
+          <mxCell parent="9d6xHgY9rbCAbar_i0xx-89" style="text;html=1;fillColor=default;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1">
+            <mxGeometry height="24" width="444" x="1280" y="50" as="geometry" />
+          </mxCell>
+        </UserObject>
       </root>
     </mxGraphModel>
   </diagram>

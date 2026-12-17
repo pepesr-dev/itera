@@ -1,4 +1,5 @@
 <?php
+use App\Http\Controllers\LikeController;
 use App\Http\Controllers\PictureSearchController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PictureUrlController;
@@ -25,6 +26,9 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('pictures', PictureUrlController::class);
 });
+
+Route::post('/pictures/{pictureUrl}/like', [LikeController::class, 'toggle'])->name('pictures.like');
+
 
 //Ruta del buscador de imágenes
 Route::get('/pictures/search', PictureSearchController::class)->name('pictures.search');

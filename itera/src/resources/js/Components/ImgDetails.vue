@@ -1,12 +1,14 @@
 <script setup>
+import LikeIcon from '@/Components/Icons/like-red.svg'
+import DefaultLikeIcon from '@/Components/Icons/like.svg'
 import IteraLayout from '@/Layouts/IteraLayout.vue';
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, router } from '@inertiajs/vue3';
 import Masonry from '@/Components/Masonry.vue';
 import ArrowBack from '@/Components/Icons/arrowBack.svg'
 import { ref } from 'vue';
 import EditForm from '@/Components/Forms/EditForm.vue';
 
-defineProps({
+const props = defineProps({
     //Retorna array por defecto
     pictures: {
         type: Array,
@@ -30,6 +32,14 @@ const openEditForm = (picture) => {
     SHOW_EDIT_FORM.value = true;
 };
 
+const toggleLike = () => {
+    if (!props.picture) return;
+
+    router.post(route('pictures.like', props.picture.id), {}, {
+        preserveScroll: true,
+    });
+};
+
 </script>
 
 
@@ -47,8 +57,13 @@ const openEditForm = (picture) => {
 
         <!-- Lado del texto -->
         <div class="flex flex-col p-3 w-full md:w-1/3 text-sm">
-            <div class="flex gap-2">
-                <p>fav</p>
+            <div class=" gap-2">
+                <button type="button" @click="toggleLike" class="flex items-center gap-1 transition cursor-pointer"
+                    :class="picture?.is_liked ? 'text-red-600 font-bold' : 'text-gray-700'">
+                    <img :src="picture?.is_liked ? LikeIcon : DefaultLikeIcon" alt="Like"
+                        class="w-4 h-4 transition-transform active:scale-125">
+                    <span>{{ picture?.total_likes ?? 0 }}</span>
+                </button>
                 <p>guardar</p>
             </div>
             <div>

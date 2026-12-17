@@ -7,12 +7,13 @@ import { Link, router } from '@inertiajs/vue3';
 import { usePage } from '@inertiajs/vue3';
 import { ref, watch, onBeforeUnmount } from 'vue';
 import searchIcon from "@/Components/Icons/lupa-black.png";
+import userIcon from "@/Components/Icons/like-red.svg";
 
 //Obtener datos de usuario
 const page = usePage();
 //Almacena los datos del usuario autentificado
 const user = page.props.auth.user;
-
+const mail = page.props.auth.user?.email;
 //Buscador
 const initialQuery = new URLSearchParams(window.location.search).get('q') ?? '';
 const searchQuery = ref(initialQuery);
@@ -87,11 +88,22 @@ function handleEnter() {
             <p class="cursor-pointer p-0.5 m-1 hover:bg-color-tertiary rounded-md" @click="toggleMenu">&#9660;</p>
         </div>
         <!--Menú desplegable-->
-        <div v-if="isOpen" class=" flex flex-col absolute bg-color-primary p-2 rounded-md top-16 right-2 gap-1">
+        <div v-if="isOpen" class="  absolute bg-color-primary p-2 rounded-md top-16 right-2 gap-2">
+            <p class=" text-xs">Actualmente en</p>
+            <Link :href="route('profile.edit')" class="flex items-center gap-2 p-1">
+                <div>
+                    <img :src="userIcon" alt="userIcon">
+                </div>
 
-            <p>{{ user.name }}</p>
-            <Link :href="route('profile.edit')"> Perfil </Link>
-            <button @click="logout">Cerrar sesión</button>
+                <div>
+                    <p class=" font-bold">{{ user.name }}</p>
+                    <p class=" text-xs">Personal</p>
+                    <p class=" text-xs">{{ mail }}</p>
+                </div>
+            </Link>
+            <p class=" text-xs">Tus cuentas</p>
+
+            <button @click="logout" class=" font-bold">Cerrar sesión</button>
         </div>
 
     </nav>

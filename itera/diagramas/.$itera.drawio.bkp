@@ -471,7 +471,7 @@
     </mxGraphModel>
   </diagram>
   <diagram id="RDFnAi-NKYE_QU_6HH2r" name="likes">
-    <mxGraphModel dx="856" dy="996" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="713" dy="897" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -609,6 +609,9 @@
         </mxCell>
         <mxCell id="gphMmEsIeRBJiqlk0CdZ-1" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;" value="Casos de uso" vertex="1">
           <mxGeometry height="135" width="200" x="80" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="9d6xHgY9rbCAbar_i0xx-50" parent="gphMmEsIeRBJiqlk0CdZ-1" style="image;aspect=fixed;html=1;align=center;fontSize=12;image=img/lib/azure2/general/Heart.svg;points=[[0.5,0.172,0],[0.5,1,0],[0.037,0.5,0],[0.96,0.5,0],[0.897,0.054,0],[0.752,0.784,0],[0.26,0.8,0],[0.1,0.056,0]];labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="40" width="42.67" x="150" y="60" as="geometry" />
         </mxCell>
         <mxCell id="gphMmEsIeRBJiqlk0CdZ-4" edge="1" parent="1" source="gphMmEsIeRBJiqlk0CdZ-2" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="hhG-BsFzvLsksHb3QERe-15">
           <mxGeometry relative="1" as="geometry" />

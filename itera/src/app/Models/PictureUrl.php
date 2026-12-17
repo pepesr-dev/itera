@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Laravel\Scout\Searchable;
 class PictureUrl extends Model
 {
@@ -14,7 +15,8 @@ class PictureUrl extends Model
         'user_id',
         'picture_url',
         'title',
-        'description'
+        'description',
+        'total_likes'
     ];
     //
     public function user()
@@ -33,5 +35,18 @@ class PictureUrl extends Model
             'title' => $this->title,
             'description' => $this->description ?? '',
         ];
+    }
+    public function likes(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'likes', 'picture_url_id', 'user_id')
+            ->withPivot('created_at');
+    }
+    public function isLikedBy(?User $user): bool
+    {
+        if (!$user) {
+            return false;
+        }
+
+        return $this->likes()->where('user_id', $user->id)->exists();
     }
 }
